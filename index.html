@@ -1,0 +1,81 @@
+<!DOCTYPE html><html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أسئلة مصطفى لغيثة 💗</title>
+<style>
+*{box-sizing:border-box;font-family:"Cairo",sans-serif;}
+body{margin:0;min-height:100vh;background:linear-gradient(135deg,#ff9acb,#ffc0da,#ffd6ec);display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.container{background:rgba(255,255,255,0.95);backdrop-filter:blur(10px);border-radius:30px;padding:30px 25px;width:92%;max-width:460px;text-align:center;box-shadow:0 20px 50px rgba(255,0,128,0.25);}
+h1{color:#ff2e88;margin-bottom:20px;font-size:26px;}
+.question{font-size:18px;color:#333;margin-bottom:22px;min-height:60px;line-height:1.7;}
+button{border:none;padding:12px 22px;margin:6px;border-radius:28px;font-size:16px;cursor:pointer;transition:.25s;}
+#yes{background:#ff2e88;color:#fff;}
+#no{background:#ffe0ef;color:#ff2e88;}
+#yes:hover,#no:hover{transform:scale(1.05);}
+.response{display:none;margin-top:18px;font-size:16px;color:#ff2e88;line-height:1.8;}
+#next{display:none;margin-top:14px;background:#ff2e88;color:#fff;border:none;padding:10px 20px;border-radius:20px;cursor:pointer;font-size:15px;}
+.final{display:none;font-size:22px;color:#ff2e88;animation:fadeIn 1s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+.heart{position:absolute;font-size:22px;color:#ff2e88;animation:float 8s linear forwards;opacity:.7;}
+@keyframes float{0%{transform:translateY(100vh) scale(0.5);opacity:0;}50%{opacity:1;}100%{transform:translateY(-10vh) scale(1.2);opacity:0;}}
+</style>
+</head>
+<body>
+<div class="hearts" id="hearts"></div>
+<div class="container">
+<h1>أسئلة مصطفى لغيثة 💗</h1>
+<div class="question" id="questionBox"></div>
+<div id="buttons">
+<button id="yes">نعم 💖</button>
+<button id="no">لا 🙂</button>
+</div>
+<button id="next">اكمل 💋</button>
+<div class="final" id="finalMessage">النهاية 💗🫂<br>احبك بزاف يا غيثة 💗💋</div>
+</div>
+<script>
+const data=[
+["تتوقعي روحك مغتنجحيش فحياتك؟","ربي يسهلك ان شاءلله ويعطيك على حساب قلبك نشوفك فلعلالي ديما 💗"],
+["شي نهار تخلى عليك حد عزيز بزاف؟ 💔","انا نعوضك على كلشي بصح مرانيش كامل ونحاول نفهمك ونحبك صح 💗"],
+["متافقة مع فكرة انو اللي يكون معصب هدرتو تكون من القلب؟","انا كنظن اه حيت كيكون مخبي وكي يتعصب ميتحكمش فراسو 🤎"],
+["عندك شي غنية تفكرك بيا؟","كاين احبيبة شوفي تشوفي... اذا نعم قوليهالي 💗"],
+["واش كتخبي عليا شي حاجة؟","بغيتلك لباسر الا كنتي مخبية 🙂🔪"],
+["مزلتي ثايقة فيا كيما لول؟","اذن صح مثايقاش مش زكارة فيا برك 🙂💔"],
+["كتظني كل واحد فينا كيقدر مشاعر لاخر؟","بصراحة لا. حاجة وحدة طالب وكتضرني بصح 💗"],
+["كتفكري فيا مين تسمعي شي غنية حزينة؟","انا اه كنفكر وكنتخايل راسي بلا بيك وشحال صعيب داك شي 💗"],
+["الاسئلة والاجوبة راهي بكل صراحة نتمنى متقلقكش 💗 نكملو","نكملو 💗"],
+["شي نهار تخيلتي راسك تجرحي ف حد عزيز؟","انا معندي مشكل مع حتى شي حاجة الا حاجة وحدة راكي عارفتها راي تحرق 💗"],
+["عجبك سؤال 10؟","هاذ شي لي كاين غيثة دويت حيت مقصحة راسك ديما مكاش كيفاش نوصلهالك 💗"],
+["نسخنو شوي 🙂🔞 واش كظني انتفاهموا جسديا كي نكبرو؟","الحمقة الشاب العربي عليا غي اشاعة متخافيش انتفاهموا 🙂😍"],
+["كظني بلي لبوسان كيحل لمشاكل؟","اه كيحل مينذاك اما فحالتنا لا 🙂💔"],
+["الا شديتك من بين فخادك وبقيت نحك ايعجبك لحال؟ 😍🔥","ايعجبك احبي تانا انجهل كثر ونجبد ديالي نحك بيه تا هوا ومبعد ندوزولك تمصي 😍🔥"],
+["شي نهااار تخيلتي شي حاجة معايا ولا عجباتك شي حاجة قلتها؟ 😍🙂","بلا كذوب احبيبة نحكوا صراحة بش متفسدش اللعبة 🙂"],
+["اول مرة مين جبدتلك حاجة 🔞 جاتك بيزار؟","امممم 😍🙂 عجبك لحال مالا احبي، منجيش نرضع؟ 🔥😍احححح"],
+["كي حاسة بالامان ونتي معايا، امان عاطفي...؟","قولي لي وش كاين ووش مكاش احبي وانا نظبر راسي 💗"],
+["واش فخورة بي انييي حبيبك ولا لا 🙂؟","No comment 🙂💔"],
+["كظني راسك تزيدي تزياني كي تعصبي ولا تغيري؟","نتي زلة وغزالة وفنة وبوغوصة وكتحمقيي بتعصاب وبلا بيه 💗💗 بصح صراحة يزيدوك جمال على الجمال"],
+["💗 تقبلي اعتذاري كي قتلك تفكيرك محدود وزعفتك لبارح؟","الله يسامح احبيبة منكذبش ونقول مكانش قصدي بصح مشي شي حاجة ذاك الريل و ڨع مع احترامي لمشاعرك 🙂💗💗"],
+["هذا الوقت لي دوزنا مع بعض الا رجع زمان تبغي تعيشيه من جديد؟","يااااك احبيبة نكرتي العشرة ولحظات الزوينين وخاااا 🙂💔"],
+["مزالو كيجيوك لفراشات فكرشك؟ 🙂😂","وااااااع تفوووو هانية احبي انردلك بيبي فكرشك يتحرك مشي غا فراشات 🙂😍💗"],
+["تعتقدي بلي مزلت كندير شي حاجة كيما قبل؟","🙂🙂🙂🙂 حبة حبة حبيبة حبة حبة تجي متقلقيهاش"],
+["موجدة راسك للزوين والخايب معايا؟","خصكي توجدي راسك احبيبة ديالي حيت مالناش من غير بعض الا تشاركيني نفس الشي 💗💗🫂"],
+["هاد قريب عامين وحنا مع بعض خلاتك تفكري فسنين جاية؟","وش كتسناي احبيبة قولي لي كاين كلي آذان صاغية 💗"]
+];
+let i=0;
+const q=document.getElementById('questionBox');
+const res=document.createElement('div');
+res.className='response';
+document.querySelector('.container').appendChild(res);
+const next=document.getElementById('next');
+const buttons=document.getElementById('buttons');
+document.getElementById('yes').onclick=()=>{i++;showQuestion();};
+document.getElementById('no').onclick=()=>{res.textContent=data[i][1];res.style.display='block';next.style.display='inline-block';buttons.style.display='none';};
+next.onclick=()=>{i++;showQuestion();};
+function showQuestion(){
+if(i<data.length){q.textContent=data[i][0];res.style.display='none';next.style.display='none';buttons.style.display='block';}
+else{buttons.style.display='none';q.style.display='none';next.style.display='none';res.style.display='none';document.getElementById('finalMessage').style.display='block';hearts();}}
+showQuestion();
+function hearts(){for(let j=0;j<50;j++){setTimeout(()=>{const h=document.createElement('div');h.className='heart';h.innerHTML='💗';h.style.left=Math.random()*100+'vw';h.style.fontSize=(Math.random()*20+15)+'px';document.getElementById('hearts').appendChild(h);setTimeout(()=>h.remove(),8000);},j*200);}}
+</script>
+</body>
+</html>
